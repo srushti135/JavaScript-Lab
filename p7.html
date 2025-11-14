@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Handling in JavaScript</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+      color: #222;
+    }
+
+    h2 {
+      color: #003399;
+    }
+
+    form {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      width: 350px;
+      border-radius: 8px;
+    }
+
+    label {
+      display: inline-block;
+      width: 100px;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      padding: 6px;
+      margin-bottom: 8px;
+      width: 180px;
+    }
+
+    input:focus {
+      background-color: #e6f0ff;
+      border: 1px solid #3366ff;
+    }
+
+    .required {
+      color: red;
+    }
+
+    .note {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .checkbox {
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #000;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>To Demonstrate Events Handling in JavaScript</h2>
+  <p>a) Access and manipulate form elements using JavaScript.<br>
+     b) Validate user input (e.g., email, empty fields).<br>
+     c) Use various form events (submit, change, focus).</p>
+
+  <h3>Case Study:</h3>
+  <p>Create the following HTML form and use required JavaScript and events in a given form.</p>
+
+  <form id="signupForm">
+    <div class="note">*Mandatory to fill</div>
+
+    <label>Firstname:</label>
+    <input type="text" id="fname" onfocus="highlight(this)" onblur="removeHighlight(this)"> <span class="required">*</span><br>
+
+    <label>Lastname:</label>
+    <input type="text" id="lname" onfocus="highlight(this)" onblur="removeHighlight(this)"><br>
+
+    <label>Birthday:</label>
+    <select id="day" onchange="showChangeMessage('day')">
+      <option>Day</option><option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option><option>7</option>
+    </select>
+    <select id="month" onchange="showChangeMessage('month')">
+      <option>Month</option><option>Jan</option><option>Feb</option><option>Mar</option>
+      <option>Apr</option><option>May</option><option>Jun</option>
+    </select>
+    <select id="year" onchange="showChangeMessage('year')">
+      <option>Year</option><option>2000</option><option>2001</option><option>2002</option><option>2003</option>
+    </select><br>
+
+    <label>Username:</label>
+    <input type="text" id="uname" onfocus="highlight(this)" onblur="removeHighlight(this)"> <span class="required">*</span><br>
+
+    <label>E-mail:</label>
+    <input type="text" id="email" onfocus="highlight(this)" onblur="removeHighlight(this)"><br>
+
+    <label>Website:</label>
+    <input type="text" id="website" onfocus="highlight(this)" onblur="removeHighlight(this)"><br>
+
+    <label>Password:</label>
+    <input type="password" id="pass" onfocus="highlight(this)" onblur="removeHighlight(this)"> <span class="required">*</span><br>
+
+    <label>Re-password:</label>
+    <input type="password" id="repass" onfocus="highlight(this)" onblur="removeHighlight(this)"> <span class="required">*</span><br>
+
+    <div class="checkbox">
+      <input type="checkbox" id="terms"> I agree to the terms & conditions.
+    </div>
+
+    <button type="submit">Sign up</button>
+  </form>
+
+  <p id="msg"></p>
+
+  <script>
+    // Highlight input when focused
+    function highlight(element) {
+      element.style.backgroundColor = "#e6f7ff";
+    }
+
+    // Remove highlight when blurred
+    function removeHighlight(element) {
+      element.style.backgroundColor = "white";
+    }
+
+    // Display message when dropdown changes
+    function showChangeMessage(field) {
+      document.getElementById("msg").innerHTML = "You changed " + field + " value!";
+      setTimeout(() => document.getElementById("msg").innerHTML = "", 2000);
+    }
+
+    // Handle form submission and validation
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // stop page reload
+
+      let fname = document.getElementById("fname").value.trim();
+      let uname = document.getElementById("uname").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let pass = document.getElementById("pass").value;
+      let repass = document.getElementById("repass").value;
+      let terms = document.getElementById("terms").checked;
+
+      // Basic validation
+      if (fname === "" || uname === "" || pass === "" || repass === "") {
+        alert("Please fill all required (*) fields!");
+        return;
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email !== "" && !email.match(emailPattern)) {
+        alert("Please enter a valid email address!");
+        return;
+      }
+
+      // Password match
+      if (pass !== repass) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Checkbox check
+      if (!terms) {
+        alert("You must agree to the terms and conditions!");
+        return;
+      }
+
+      alert("🎉 Form submitted successfully!");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

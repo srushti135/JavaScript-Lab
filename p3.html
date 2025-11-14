@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      background-color: #003366;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      width: 150px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #003366;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0055aa;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 10px;
+      width: 250px;
+    }
+  </style>
+
+  <script>
+    function calculateGrade() {
+      const marks = parseFloat(document.getElementById("marks").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(marks) || marks < 0 || marks > 100) {
+        result.innerHTML = "⚠️ Please enter valid marks (0-100)";
+        result.style.backgroundColor = "#ffcccc";
+        result.style.color = "#000";
+        return;
+      }
+
+      let grade = "";
+      let emoji = "";
+
+      if (marks >= 50 && marks <= 65) {
+        grade = "C"; emoji = "📘";
+        result.style.backgroundColor = "#f0e68c";
+      } else if (marks >= 66 && marks <= 80) {
+        grade = "B"; emoji = "👍";
+        result.style.backgroundColor = "#add8e6";
+      } else if (marks > 80 && marks <= 90) {
+        grade = "A"; emoji = "😎";
+        result.style.backgroundColor = "#90ee90";
+      } else if (marks > 90) {
+        grade = "A+"; emoji = "🏆";
+        result.style.backgroundColor = "#ffd700";
+      } else {
+        grade = "Fail"; emoji = "😞";
+        result.style.backgroundColor = "#ff9999";
+      }
+
+      // Unique twist: short motivational message
+      const msg = (grade === "A+" || grade === "A") 
+        ? "Excellent Work!" 
+        : (grade === "B" ? "Good Job, Keep it up!" 
+        : (grade === "C" ? "You Passed, Aim Higher!" : "Better luck next time!"));
+
+      result.innerHTML = `Your Grade: <b>${grade}</b> ${emoji}<br>${msg}`;
+      result.style.color = "#000";
+    }
+  </script>
+</head>
+
+<body>
+  <h1>🎓 Grade Calculator</h1>
+  <p>Enter your marks below (out of 100):</p>
+  <input type="number" id="marks" placeholder="Enter Marks">
+  <br>
+  <button onclick="calculateGrade()">Check Grade</button>
+
+  <div id="result"></div>
+</body>
+</html>

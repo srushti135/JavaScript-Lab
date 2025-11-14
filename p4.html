@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+      color: #333;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    h1 {
+      color: #4a148c;
+      background-color: #ce93d8;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #555;
+      width: 200px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #6a1b9a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #8e24aa;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      transition: transform 0.4s ease-in-out;
+    }
+
+    #result.animate {
+      transform: scale(1.2);
+    }
+  </style>
+
+  <script>
+    // Function to reverse a number
+    function reverseNumber(num) {
+      let rev = 0, rem;
+      let temp = num;
+      while (temp > 0) {
+        rem = temp % 10;
+        rev = rev * 10 + rem;
+        temp = Math.floor(temp / 10);
+      }
+      return rev;
+    }
+
+    // Function to check palindrome
+    function checkPalindrome() {
+      const num = parseInt(document.getElementById("number").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(num) || num < 0) {
+        result.innerHTML = "⚠️ Please enter a valid positive number!";
+        result.style.color = "red";
+        return;
+      }
+
+      const reversed = reverseNumber(num);
+      result.classList.remove("animate");
+
+      // Small delay for animation
+      setTimeout(() => result.classList.add("animate"), 100);
+
+      if (num === reversed) {
+        result.innerHTML = `✅ ${num} is a Palindrome Number! 💫`;
+        result.style.color = "#2e7d32";
+      } else {
+        result.innerHTML = `❌ ${num} is NOT a Palindrome. Its Reverse is ${reversed}. 🔄`;
+        result.style.color = "#c62828";
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <h1>🔢 Palindrome Number Checker</h1><br><br>
+
+  <label for="number">Enter a number:</label><br>
+  <input type="number" id="number" placeholder="Enter number"><br>
+  <button onclick="checkPalindrome()">Check</button>
+
+  <div id="result"></div>
+</body>
+</html>

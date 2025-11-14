@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>String Operations using JavaScript</title>
+
+  <!-- ✅ CSS included inside same file -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f6ff;
+      padding: 20px;
+      color: #222;
+    }
+    h2 {
+      color: #0047b3;
+      text-align: center;
+    }
+    h3 {
+      color: #0066cc;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #0073e6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    .output {
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>String Operations using JavaScript</h2>
+  <p><b>Enter a string to perform basic operations:</b></p>
+  <input type="text" id="inputStr" placeholder="Enter a string here">
+
+  <button onclick="basicOperations()">Perform Basic String Operations</button>
+  <div class="output" id="output1"></div>
+
+  <h3>Case Study 1: Reverse a String</h3>
+  <button onclick="reverseString()">Reverse String</button>
+  <div class="output" id="output2"></div>
+
+  <h3>Case Study 2: Count the Number of Vowels in a Paragraph</h3>
+  <textarea id="para" rows="4" placeholder="Type or paste a paragraph here..."></textarea>
+  <button onclick="countVowels()">Count Vowels</button>
+  <div class="output" id="output3"></div>
+
+  <!-- ✅ JavaScript also inside same file -->
+  <script>
+    // (a) Basic String Operations
+    function basicOperations() {
+      let str = document.getElementById("inputStr").value;
+
+      if (str === "") {
+        document.getElementById("output1").innerHTML = "⚠️ Please enter a string first!";
+        return;
+      }
+
+      let length = str.length;
+      let subStr = str.substring(2, 6);
+      let index = str.indexOf("a");
+      let replaced = str.replace("a", "@");
+      let splitStr = str.split(" ");
+
+      document.getElementById("output1").innerHTML =
+        `<b>Original String:</b> ${str}<br>
+         <b>Length:</b> ${length}<br>
+         <b>Substring (2,6):</b> ${subStr}<br>
+         <b>Index of 'a':</b> ${index}<br>
+         <b>Replace first 'a' with '@':</b> ${replaced}<br>
+         <b>Split by space:</b> ${splitStr}`;
+    }
+
+    // (1) Reverse a String
+    function reverseString() {
+      let str = document.getElementById("inputStr").value;
+
+      if (str === "") {
+        document.getElementById("output2").innerHTML = "⚠️ Please enter a string first!";
+        return;
+      }
+
+      let reversed = str.split("").reverse().join("");
+      document.getElementById("output2").innerHTML = `<b>Reversed String:</b> ${reversed}`;
+    }
+
+    // (2) Count Number of Vowels
+    function countVowels() {
+      let paragraph = document.getElementById("para").value;
+
+      if (paragraph === "") {
+        document.getElementById("output3").innerHTML = "⚠️ Please enter a paragraph first!";
+        return;
+      }
+
+      let vowels = paragraph.match(/[aeiouAEIOU]/g);
+      let count = vowels ? vowels.length : 0;
+
+      document.getElementById("output3").innerHTML = `<b>Number of Vowels:</b> ${count}`;
+    }
+  </script>
+</body>
+</html>

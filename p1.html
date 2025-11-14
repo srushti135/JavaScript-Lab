@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SIT Nagpur - CSE Department</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .clock {
+      font-size: 1.4rem;
+      color: #0066cc;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-top: 15px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0055aa;
+    }
+
+    section {
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 20px auto;
+      width: 80%;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #003366;
+      color: white;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background-color: #003366;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+
+    footer {
+      background-color: #003366;
+      color: white;
+      padding: 10px;
+      margin-top: 30px;
+    }
+  </style>
+
+  <script>
+    // Display alert when page loads
+    function showWelcomeMessage() {
+      alert("Welcome to SIT Nagpur");
+    }
+
+    // Show real-time digital clock
+    function startClock() {
+      function updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString();
+        document.getElementById("clockDisplay").textContent = "Current Time: " + time;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    // Toggle dark/light mode
+    function toggleTheme() {
+      const body = document.body;
+      if (body.style.backgroundColor === "black") {
+        body.style.backgroundColor = "#f2f2f2";
+        body.style.color = "#222";
+      } else {
+        body.style.backgroundColor = "black";
+        body.style.color = "white";
+      }
+    }
+
+    // Show student info section and hide main page
+    function showStudents() {
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("studentPage").style.display = "block";
+    }
+
+    // Back to home page
+    function showHome() {
+      document.getElementById("studentPage").style.display = "none";
+      document.getElementById("homePage").style.display = "block";
+    }
+  </script>
+</head>
+
+<body onload="showWelcomeMessage(); startClock();">
+
+  <header>
+    <h1>Department of Computer Science Engineering</h1>
+    <p>SIT Nagpur</p>
+    <nav>
+      <a href="#" onclick="showHome()">Home</a>
+      <a href="#" onclick="showStudents()">Student Information</a>
+    </nav>
+  </header>
+
+  <!-- Home Page Section -->
+  <div id="homePage">
+    <main>
+      <h2>Welcome to the CSE Department</h2>
+      <p>Learn, Innovate, and Grow with SIT Nagpur.</p>
+
+      <div id="clockDisplay" class="clock"></div>
+
+      <button onclick="toggleTheme()">Toggle Dark/Light Mode</button>
+
+      <section>
+        <h3>About Department</h3>
+        <p>
+          The Department of Computer Science Engineering at SIT Nagpur provides
+          excellent education, project guidance, and exposure to new technologies.
+          Students actively participate in technical clubs and research activities.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Student Information Page Section -->
+  <div id="studentPage" style="display:none;">
+    <main>
+      <h2>Student Information - CSE Department</h2>
+      <table>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Year</th>
+          <th>Email</th>
+        </tr>
+        <tr>
+          <td>101</td>
+          <td>Aarav Sharma</td>
+          <td>3rd Year</td>
+          <td>aarav.sit@example.com</td>
+        </tr>
+        <tr>
+          <td>102</td>
+          <td>Sneha Patil</td>
+          <td>2nd Year</td>
+          <td>sneha.sit@example.com</td>
+        </tr>
+        <tr>
+          <td>103</td>
+          <td>Riya Verma</td>
+          <td>1st Year</td>
+          <td>riya.sit@example.com</td>
+        </tr>
+      </table>
+
+      <a href="#" class="back-btn" onclick="showHome()">⬅ Back to Home</a>
+    </main>
+  </div>
+
+  <footer>
+    © 2025 SIT Nagpur - Computer Science Engineering Department
+  </footer>
+
+</body>
+</html>

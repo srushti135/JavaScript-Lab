@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelWorld — Packages & Booking</title>
+<style>
+/* ---------- Base ---------- */
+:root{
+  --primary:#0047ab;
+  --accent:#d9534f;
+  --muted:#6b7280;
+  --card-bg:#ffffff;
+  --page-bg:#f2f6ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, system-ui, Arial, sans-serif;
+  background:var(--page-bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ---------- NAV ---------- */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand img{width:36px;height:36px;border-radius:6px;object-fit:cover}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{color:#fff;text-decoration:none;font-weight:600}
+.cta-btn{
+  background:#fff;color:var(--primary);padding:8px 12px;border-radius:8px;font-weight:700;
+  cursor:pointer;border:none;
+}
+.hamburger{display:none;background:transparent;border:0;color:#fff;font-size:22px}
+
+/* ---------- HERO ---------- */
+.hero{
+  background-image:linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=60');
+  background-size:cover;background-position:center;
+  color:#fff;padding:60px 20px;display:flex;align-items:center;justify-content:center;
+}
+.hero-inner{max-width:1100px;display:flex;gap:30px;align-items:center;justify-content:space-between}
+.hero-text h1{font-size:36px;margin:0 0 10px}
+.hero-text p{margin:0;color:rgba(255,255,255,0.92);font-size:18px}
+.hero-actions{display:flex;gap:12px;margin-top:14px}
+
+/* ---------- Main Container ---------- */
+.container{max-width:1100px;margin:28px auto;padding:0 16px}
+
+/* ---------- Packages Cards ---------- */
+.section-title{color:var(--primary);font-size:22px;margin-bottom:16px;text-align:center}
+.packages{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+.card{
+  background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(13, 38, 59, 0.08);
+  display:flex;flex-direction:column;
+}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;color:var(--primary);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .price{margin-top:auto;font-weight:800;color:var(--accent);font-size:16px}
+.card .book{margin-top:12px;background:var(--primary);color:#fff;padding:8px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+
+/* ---------- Gallery & Slider ---------- */
+.gallery-wrap{margin:32px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-grid img{width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .25s}
+.gallery-grid img:hover{transform:scale(1.03)}
+
+.slider{
+  margin-top:18px;position:relative;border-radius:12px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(2,6,23,0.12);
+}
+.slider img{width:100%;height:350px;object-fit:cover;display:block}
+.slider .controls{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;transform:translateY(-50%)}
+.control-btn{background:rgba(0,0,0,0.35);color:#fff;padding:8px;border-radius:50%;border:0;cursor:pointer}
+
+/* ---------- Booking Form Modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:50}
+.modal{background:#fff;width:96%;max-width:720px;border-radius:12px;padding:18px;box-shadow:0 14px 40px rgba(2,6,23,0.3)}
+.modal h2{margin-top:0;color:var(--primary)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid .full{grid-column:1/-1}
+.input{display:flex;flex-direction:column;gap:6px}
+.input input,.input select, .input textarea{
+  padding:8px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px
+}
+.btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+.btn.cancel{background:#f3f4f6}
+.btn.submit{background:var(--primary);color:#fff}
+
+/* ---------- Footer ---------- */
+.footer{background:#0b1220;color:#fff;padding:20px;text-align:center;border-top:4px solid var(--primary);margin-top:30px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .packages{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-inner{flex-direction:column;gap:18px;text-align:center}
+}
+@media (max-width:640px){
+  .packages{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .hero{padding:36px 12px}
+  .slider img{height:230px}
+}
+
+/* small helper */
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="brand">
+    <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=80&q=60" alt="logo">
+    <div>TravelWorld</div>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <button class="cta-btn" id="openBooking">Book Now</button>
+  </nav>
+
+  <button class="hamburger" id="hamb">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Explore the world — best packages, best prices</h1>
+      <p>Curated trips, safe stays, local experiences. Choose a package and book in a few clicks.</p>
+      <div class="hero-actions">
+        <button class="cta-btn" id="heroBook">Book a Package</button>
+      </div>
+    </div>
+    <div class="hero-visual" style="max-width:420px">
+      <div style="background:#fff;padding:12px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.12)">
+        <div style="font-weight:800;color:var(--primary)">Special Offer</div>
+        <div class="small">Summer Sale — up to 30% off on selected packages.</div>
+        <div style="margin-top:10px;font-weight:700;color:var(--accent)">Starting ₹9,999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="section-title">Popular Travel Packages</div>
+
+    <div class="packages">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1587031880410-52a59bd66962?auto=format&fit=crop&w=1200&q=70" alt="Goa">
+        <div class="card-body">
+          <h3>Goa Beach Trip</h3>
+          <p>4 days • Flight + Hotel • Water Sports & Cruise</p>
+          <div class="price">₹12,999</div>
+          <button class="book" data-package="Goa Beach Trip">Book</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=70" alt="Shimla">
+        <div class="card-body">
+          <h3>Shimla & Manali</h3>
+          <p>5 days • Mountains • Snow activities & local sightseeing</p>
+          <div class="price">₹18,499</div>
+          <button class="book" data-package="Shimla & Manali">Book</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1571624436279-b272aff752b4?auto=format&fit=crop&w=1200&q=70" alt="Dubai">
+        <div class="card-body">
+          <h3>Dubai Luxury Tour</h3>
+          <p>6 days • Luxury hotels • Desert Safari & Burj Khalifa</p>
+          <div class="price">₹56,999</div>
+          <button class="book" data-package="Dubai Luxury Tour">Book</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=70" alt="Kashmir">
+        <div class="card-body">
+          <h3>Kashmir Heaven Trip</h3>
+          <p>5 days • Dal Lake • Houseboat experience</p>
+          <div class="price">₹23,999</div>
+          <button class="book" data-package="Kashmir Heaven Trip">Book</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551762925-d2a38a7db94c?auto=format&fit=crop&w=1200&q=70" alt="Thailand">
+        <div class="card-body">
+          <h3>Thailand Budget Trip</h3>
+          <p>6 days • Bangkok & Islands • Street food & markets</p>
+          <div class="price">₹28,500</div>
+          <button class="book" data-package="Thailand Budget Trip">Book</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1565808229388-377a06c9c35a?auto=format&fit=crop&w=1200&q=70" alt="Maldives">
+        <div class="card-body">
+          <h3>Maldives Honeymoon</h3>
+          <p>4 nights • Overwater villa • Private experiences</p>
+          <div class="price">₹89,999</div>
+          <button class="book" data-package="Maldives Honeymoon">Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY + SLIDER -->
+  <section id="gallery" class="gallery-wrap">
+    <div class="section-title">Travel Gallery & Slider</div>
+
+    <!-- Slider -->
+    <div class="slider" id="mainSlider">
+      <img id="slideImage" src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=70" alt="slide">
+      <div class="controls">
+        <button class="control-btn" id="prevBtn" aria-label="Previous">◀</button>
+        <button class="control-btn" id="nextBtn" aria-label="Next">▶</button>
+      </div>
+    </div>
+
+    <!-- Thumbnails -->
+    <div style="margin-top:12px" class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8e1?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1533106418989-88406c7cc8e1?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=70" alt="">
+      <img src="https://images.unsplash.com/photo-1540206351-59f2a09d607d?auto=format&fit=crop&w=800&q=70" data-full="https://images.unsplash.com/photo-1540206351-59f2a09d607d?auto=format&fit=crop&w=1400&q=70" alt="">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="margin-top:26px;padding:18px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(13, 38, 59, 0.04)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+      <div style="max-width:640px">
+        <h3 style="margin:0;color:var(--primary)">Contact TravelWorld</h3>
+        <p class="small">Email: bookings@travelworld.example • Phone: +91 98765 43210</p>
+        <p class="small">Address: 123 Traveler Lane, Your City</p>
+      </div>
+      <div>
+        <button class="btn submit" id="openBooking2">Book Your Trip</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  © 2025 TravelWorld — Made with ❤️ • All rights reserved
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Book Your Package</h2>
+
+    <form id="bookingForm" onsubmit="return handleBooking(event)">
+      <div class="form-grid">
+        <div class="input">
+          <label>Full Name</label>
+          <input type="text" id="bname" placeholder="Your name" required>
+        </div>
+        <div class="input">
+          <label>Email</label>
+          <input type="email" id="bemail" placeholder="you@example.com" required>
+        </div>
+
+        <div class="input">
+          <label>Phone</label>
+          <input type="tel" id="bphone" placeholder="10 digit mobile" required>
+        </div>
+
+        <div class="input">
+          <label>Select Package</label>
+          <select id="bpackage" required>
+            <option value="">-- Choose package --</option>
+            <option>Goa Beach Trip</option>
+            <option>Shimla & Manali</option>
+            <option>Dubai Luxury Tour</option>
+            <option>Kashmir Heaven Trip</option>
+            <option>Thailand Budget Trip</option>
+            <option>Maldives Honeymoon</option>
+          </select>
+        </div>
+
+        <div class="input">
+          <label>Number of Travelers</label>
+          <input type="number" id="bcount" min="1" max="10" value="1" required>
+        </div>
+
+        <div class="input">
+          <label>Preferred Travel Date</label>
+          <input type="date" id="bdate" required>
+        </div>
+
+        <div class="input full">
+          <label>Special Requests / Notes</label>
+          <textarea id="bnotes" rows="3" placeholder="Any preferences or requests"></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn cancel" id="closeModal">Cancel</button>
+        <button type="submit" class="btn submit">Confirm Booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ---------- Mobile nav toggle ---------- */
+const hamb = document.getElementById('hamb');
+const navLinks = document.querySelector('.nav-links');
+hamb.addEventListener('click', ()=> {
+  if(navLinks.style.display === 'flex') navLinks.style.display = '';
+  else navLinks.style.display = 'flex';
+});
+
+/* ---------- Modal open/close ---------- */
+const modal = document.getElementById('modalBackdrop');
+const openBooking = document.getElementById('openBooking');
+const openBooking2 = document.getElementById('openBooking2');
+const heroBook = document.getElementById('heroBook');
+const closeModal = document.getElementById('closeModal');
+
+function openModal(prefPackage){
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  if(prefPackage){
+    document.getElementById('bpackage').value = prefPackage;
+  }
+}
+function closeModalFn(){
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+  document.getElementById('bookingForm').reset();
+}
+
+openBooking.addEventListener('click', ()=> openModal());
+openBooking2.addEventListener('click', ()=> openModal());
+heroBook.addEventListener('click', ()=> openModal());
+closeModal.addEventListener('click', closeModalFn);
+modal.addEventListener('click', (e)=>{
+  if(e.target === modal) closeModalFn();
+});
+
+/* ---------- Fill package when Book button clicked ---------- */
+document.querySelectorAll('.book').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const pkg = e.currentTarget.getAttribute('data-package');
+    openModal(pkg);
+  });
+});
+
+/* ---------- Booking form validation & submit ---------- */
+function validatePhone(p){
+  // basic 10-digit validation
+  return /^[6-9]\d{9}$/.test(p.trim());
+}
+function handleBooking(e){
+  e.preventDefault();
+  const name = document.getElementById('bname').value.trim();
+  const email = document.getElementById('bemail').value.trim();
+  const phone = document.getElementById('bphone').value.trim();
+  const pkg = document.getElementById('bpackage').value;
+  const count = parseInt(document.getElementById('bcount').value,10);
+  const date = document.getElementById('bdate').value;
+
+  // Simple checks
+  if(name.length < 2){ alert('Please enter a valid name.'); return false;}
+  if(!email.includes('@') || email.length < 6){ alert('Please enter a valid email.'); return false;}
+  if(!validatePhone(phone)){ alert('Please enter a valid 10-digit mobile number (starting 6-9).'); return false;}
+  if(!pkg){ alert('Please select a package.'); return false;}
+  if(!date){ alert('Please choose travel date.'); return false;}
+  if(count <= 0){ alert('Number of travelers must be at least 1.'); return false;}
+
+  // Simulate booking success
+  const summary = `Booking Confirmed!\n\nName: ${name}\nPackage: ${pkg}\nTravelers: ${count}\nDate: ${date}\nContact: ${phone}\nEmail: ${email}\n\nWe will contact you soon for payment and details.`;
+  alert(summary);
+
+  // reset + close
+  closeModalFn();
+  return true;
+}
+
+/* ---------- Image slider logic ---------- */
+const slideImage = document.getElementById('slideImage');
+const thumbnails = document.querySelectorAll('.gallery-grid img');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+
+let slides = Array.from(thumbnails).map(t => t.dataset.full);
+if(slides.length === 0) slides = [slideImage.src];
+let idx = 0;
+
+function showSlide(i){
+  idx = (i + slides.length) % slides.length;
+  slideImage.src = slides[idx];
+}
+nextBtn.addEventListener('click', ()=> showSlide(idx + 1));
+prevBtn.addEventListener('click', ()=> showSlide(idx - 1));
+thumbnails.forEach((t, i)=> t.addEventListener('click', ()=> showSlide(i)));
+
+// Auto-play (change every 3.5s)
+let sliderInterval = setInterval(()=> showSlide(idx + 1), 3500);
+document.getElementById('mainSlider').addEventListener('mouseenter', ()=> clearInterval(sliderInterval));
+document.getElementById('mainSlider').addEventListener('mouseleave', ()=> sliderInterval = setInterval(()=> showSlide(idx + 1), 3500));
+
+/* ---------- Accessibility: close modal with Escape ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' && modal.style.display === 'flex') closeModalFn();
+});
+</script>
+</body>
+</html>
